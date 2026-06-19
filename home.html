@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Scam Awareness Portal</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+ 
+body{
+    background:
+    linear-gradient(
+    rgba(0,0,0,0.65),
+    rgba(0,0,0,0.65)),
+    url('https://png.pngtree.com/background/20250103/original/pngtree-technology-background-cyber-crime-concept-picture-image_15514545.jpg');
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+/* Header */
+
+header{
+    background:linear-gradient(135deg,#001f54,#0056b3);
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+header h1{
+    font-size:40px;
+}
+
+header p{
+    margin-top:10px;
+    font-size:18px;
+}
+
+/* Navigation */
+
+nav{
+    background:#003b8e;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+nav button{
+    background:none;
+    color:white;
+    border:none;
+    padding:18px 25px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+nav button:hover{
+    background:#0056b3;
+}
+
+/* Hero Section */
+
+.hero{
+    text-align:center;
+    padding:80px 20px;
+    background:transparent;
+    color:white;
+}
+
+.hero h2{
+    color:white;
+    font-size:35px;
+}
+
+.hero p{
+    margin-top:15px;
+    color:#f0f0f0;
+    font-size:18px;
+}
+
+.hero img{
+    width:180px;
+    margin-top:20px;
+}
+.scam-card{
+display:flex;
+align-items:center;
+gap:30px;
+margin-bottom:40px;
+padding:20px;
+background:white;
+border-radius:12px;
+box-shadow:0 3px 10px rgba(0,0,0,0.15);
+}
+
+.scam-card img{
+width:300px;
+height:200px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.scam-text{
+flex:1;
+}
+
+.scam-text h3{
+color:#003b8e;
+margin-bottom:10px;
+}
+/* About Cards */
+
+.about-container{
+    width:95%;
+    margin:auto;
+}
+
+.info-card{
+    background:#b8d6e3;
+    border-radius:20px;
+    padding:30px;
+    margin-bottom:30px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.25);
+}
+
+.info-card h3{
+    color:#002b8a;
+    font-size:32px;
+    margin-bottom:15px;
+}
+
+.info-card h4{
+    font-size:22px;
+    margin-top:15px;
+    margin-bottom:10px;
+    color:#000;
+}
+
+.info-card p{
+    font-size:18px;
+    line-height:1.8;
+}
+
+.info-card ul{
+    margin-top:10px;
+    margin-left:25px;
+}
+
+.info-card li{
+    margin-bottom:10px;
+    font-size:18px;
+}
+.info-card select,
+.info-card textarea{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.info-card textarea{
+    height:150px;
+}
+
+.info-card .submit-btn{
+    background:#003b8e;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.info-card .submit-btn:hover{
+    background:#0056b3;
+}
+.info-card .progress{
+    width:100%;
+    background:#d9d9d9;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.info-card .progress-bar{
+    width:0%;
+    height:25px;
+    background:#28a745;
+    transition:0.5s;
+}
+
+.info-card p{
+    font-size:18px;
+    line-height:1.8;
+}
+@media(max-width:768px){
+
+.info-card{
+    padding:20px;
+}
+
+.info-card h3{
+    font-size:24px;
+}
+
+}
+@media(max-width:768px){
+
+.scam-card{
+flex-direction:column;
+}
+
+.scam-card img{
+width:100%;
+height:auto;
+}
+
+}
+
+/* Sections */
+
+.section{
+    display:none;
+    width:85%;
+    margin:30px auto;
+
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(10px);
+
+    padding:30px;
+    border-radius:15px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,0.3);
+}
+
+
+
+.active{
+    display:block;
+}
+
+.section h2{
+    color:#003b8e;
+    margin-bottom:15px;
+}
+
+/* Report Form */
+
+select,
+textarea{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    margin-bottom:20px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+textarea{
+    height:150px;
+}
+
+.submit-btn{
+    background:#0056b3;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.submit-btn:hover{
+    background:#003b8e;
+}
+
+.success{
+    margin-top:15px;
+    color:green;
+    font-weight:bold;
+}
+
+/* Status */
+
+.progress-container{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:20px;
+    flex-wrap:wrap;
+}
+
+.step{
+    text-align:center;
+}
+
+.circle{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:#d9d9d9;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    margin:auto;
+}
+
+.step.active .circle{
+    background:#28a745;
+}
+
+.line{
+    flex:1;
+    height:5px;
+    background:#d9d9d9;
+    margin:0 10px;
+    min-width:40px;
+}
+
+.step p{
+    margin-top:8px;
+    font-size:14px;
+}
+/* Contact */
+   
+.contact-card a{
+    color:#0056b3;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.contact-card a:hover{
+    text-decoration:underline;
+    color:#003b8e;
+}
+.info-card a{
+    color:#003b8e;
+    font-weight:bold;
+    text-decoration:none;
+    font-size:18px;
+}
+
+.info-card a:hover{
+    text-decoration:underline;
+    color:#001f54;
+}
+
+/* Footer */
+
+
+
+footer{
+    background:#001f54;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🛡 Cyber Scam Awareness Portal</h1>
+<p>Report • Track • Protect • Stay Safe Online</p>
+</header>
+
+<nav>
+<button onclick="showSection('about')">About</button>
+<button onclick="showSection('report')">Report Scam</button>
+<button onclick="showSection('status')">Status</button>
+<button onclick="showSection('contact')">Contact Details</button>
+<a href="scamtypes.html"><button>Scam Types</button>
+<a href="safetytips.html"><button>Safety Tips</button></a>
+<a href="scamprocess.html"><button>Scam Process</button></a>
+</a>
+</nav>
+
+
+<div class="hero">
+
+<h2>Protect Yourself From Cyber Scams</h2>
+
+<p>
+Stay aware of online frauds, phishing attacks,
+UPI scams, identity theft and more.
+</p>
+
+<h1 style="font-size:80px;">
+🛡️ 🔒 💻 ⚠️
+</h1>
+
+</div>
+
+
+<!-- ABOUT -->
+
+<div id="about" class="section active">
+
+<div class="about-container">
+
+<div class="info-card">
+
+<h3>🔹 What is Cyber Crime?</h3>
+
+<p>
+
+ Cyber crime refers to criminal activities that are carried out using computers, mobile devices, networks, or the internet. It involves unauthorized access to systems, theft of personal or financial information, online fraud, hacking, phishing attacks, and spreading malicious software. Cyber criminals exploit digital technologies to harm individuals, businesses, and organizations. As internet usage continues to grow, cyber crime has become a serious threat, making awareness and cyber security measures essential for protecting data and online activities.
+</p>
+
+</div>
+
+<div class="info-card">
+
+<h3>🔹 What is Cyber Scam?</h3>
+
+<p>
+
+A cyber scam is a type of online fraud in which criminals use the internet, emails, phone calls, social media, or fake websites to trick people into revealing personal information or sending money. Cyber scammers often pretend to be trusted individuals, companies, or organizations to gain the victim's trust. Common examples of cyber scams include phishing emails, fake lottery messages, online shopping fraud, investment scams, and OTP fraud. These scams can lead to financial loss, identity theft, and misuse of personal data, making it important to stay alert and verify information before sharing sensitive details online.
+</p>
+
+</div>
+
+<div class="info-card">
+
+<h3>🔹 Why Are Cyber Crimes Increasing?</h3>
+
+<p>
+The number of cyber crimes is increasing rapidly due to several reasons:
+</p>
+
+<ul>
+<li>📱 Increased use of smartphones and internet services.</li>
+<li>💳 Growth of online banking and digital payments.</li>
+<li>🌐 More personal information shared on social media.</li>
+<li>⚠️ Lack of cyber security awareness.</li>
+<li>🎯 Advanced technology and AI-based attacks.</li>
+<li>📧 Increase in phishing emails and fake websites.</li>
+<li>🔓 Weak passwords and poor security settings.</li>
+</ul>
+
+</div>
+
+<div class="info-card">
+
+<h3>🔹 How This Portal Helps You</h3>
+
+<ul>
+<li>📝 Report cyber scam incidents.</li>
+<li>📊 Track complaint status.</li>
+<li>🛡 Learn cyber safety awareness.</li>
+<li>📞 Connect with cyber crime authorities.</li>
+<li>🚨 Stay updated about common cyber scams.</li>
+<li>✅ Protect yourself from online fraud.</li>
+</ul>
+
+</div>
+
+</div>
+
+</div>
+<div id="scamtypes" class="section">
+
+
+
+</div>
+
+
+
+</p>
+
+</div>
+
+</div>
+
+
+
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+</div><!-- REPORT -->
+
+<div id="report" class="section">
+
+<div class="info-card">
+
+<h3> Report a Scam</h3>
+
+<p>
+Use this form to report cyber scams such as phishing attacks,
+UPI fraud, OTP fraud, fake job scams, online shopping scams,
+and other cyber crimes.
+</p>
+
+</div>
+
+<div class="info-card">
+
+<h3> Select Scam Type</h3>
+
+<label><b>Choose the type of scam you experienced:</b></label>
+
+<select id="scamType">
+
+<option>Phishing Scam</option>
+<option>UPI Fraud</option>
+<option>OTP Fraud</option>
+<option>Banking Fraud</option>
+<option>Identity Theft</option>
+<option>Fake Job Scam</option>
+<option>Investment Scam</option>
+<option>Lottery Scam</option>
+<option>Online Shopping Scam</option>
+<option>QR Code Scam</option>
+<option>Romance Scam</option>
+<option>Cyber Bullying</option>
+<option>Email Fraud</option>
+<option>Social Media Scam</option>
+
+</select>
+
+</div>
+
+<div class="info-card">
+
+<h3> Scam Description</h3>
+
+<label><b>Describe your issue:</b></label>
+
+<textarea
+id="desc"
+placeholder="Describe your issue here...">
+</textarea>
+
+</div>
+
+<div class="info-card" style="text-align:center;">
+
+<h3> Submit Complaint</h3>
+
+<p>
+After entering the scam details, click the button below
+to submit your complaint.
+</p>
+
+<button
+class="submit-btn"
+onclick="submitComplaint()">
+Submit Complaint
+</button>
+
+<p id="successMsg" class="success"></p>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- STATUS -->
+<<div id="status" class="section">
+
+<div class="info-card">
+
+<h3> Complaint Information</h3>
+
+<p>
+<b>Complaint ID:</b>
+<span id="complaintId">Not Generated</span>
+</p>
+
+<br>
+
+<p>
+<b>Complaint Name:</b>
+<span id="complaintName">No Complaint Submitted</span>
+</p>
+
+</div>
+
+<div class="info-card">
+
+<h3> Investigation Status</h3>
+
+<p>
+<b>Status:</b>
+<span id="statusText">No Complaint Submitted</span>
+</p>
+
+<br>
+
+<p>
+<b>Assigned Officer:</b>
+<span id="officerName">Not Assigned</span>
+</p>
+
+</div>
+
+<div class="info-card">
+
+<h3> Complaint Progress</h3>
+
+<div class="progress-box">
+
+<div class="progress-container">
+
+<div class="step">
+    <div class="circle">1</div>
+    <p>25%<br>Submitted</p>
+</div>
+
+<div class="line"></div>
+
+<div class="step">
+    <div class="circle">2</div>
+    <p>50%<br>Review</p>
+</div>
+
+<div class="line"></div>
+
+<div class="step">
+    <div class="circle">3</div>
+    <p>75%<br>Investigation</p>
+</div>
+
+<div class="line"></div>
+
+<div class="step">
+    <div class="circle">4</div>
+    <p>100%<br>Resolved</p>
+</div>
+
+</div>
+
+<p style="margin-top:20px;">
+<b>Progress:</b>
+<span id="progressText">0% Completed</span>
+</p>
+</div>
+
+</div>
+<br>
+
+</div>
+</div><!-- CONTACT -->
+
+<!-- CONTACT -->
+
+<div id="contact" class="section">
+
+<div class="info-card">
+
+<h3>📞 Cyber Crime Helpline</h3>
+
+<p>
+<b>National Cyber Crime Helpline Number:</b>
+<br><br>
+📱 1930
+</p>
+
+<p>
+Call immediately if you have been a victim of an online scam,
+UPI fraud, phishing attack, or any cyber crime.
+</p>
+
+</div>
+
+<div class="info-card">
+
+<h3>🌐 National Cyber Crime Portal</h3>
+
+<p>
+Report cyber crime complaints online through the official
+National Cyber Crime Reporting Portal.
+</p>
+
+<br>
+
+<p>
+<a href="https://www.cybercrime.gov.in" target="_blank">
+🔗 www.cybercrime.gov.in
+</a>
+</p>
+
+</div>
+
+<div class="info-card">
+
+<h3>📧 Email Support</h3>
+
+<p>
+For assistance and cyber crime-related queries,
+contact the support team via email.
+</p>
+
+<br>
+
+<p>
+<a href="mailto:support@cybercrime.gov.in">
+📩 support@cybercrime.gov.in
+</a>
+</p>
+
+
+
+</div>
+
+</div>
+
+<footer>
+©️ 2026 Cyber Scam Awareness Portal | Stay Safe Online
+</footer>
+
+<script>
+
+function showSection(sectionId){
+
+let sections =
+document.querySelectorAll(".section");
+
+sections.forEach(section=>{
+section.classList.remove("active");
+});
+
+document
+.getElementById(sectionId)
+.classList.add("active");
+
+}
+function submitComplaint(){
+
+let scamType =
+document.getElementById("scamType").value;
+
+let description =
+document.getElementById("desc").value;
+
+if(description===""){
+alert("Please describe your issue.");
+return;
+document.querySelectorAll(".step")[0].classList.add("active");
+
+document.getElementById("progressText").innerHTML =
+"25% Completed";
+}
+
+let complaintId =
+"CSC" + Math.floor(Math.random()*1000000);
+
+localStorage.setItem(
+"complaintName",
+scamType
+);
+
+localStorage.setItem(
+"complaintId",
+complaintId
+);
+
+document.getElementById("successMsg").innerHTML =
+" Complaint Submitted Successfully!";
+
+document.getElementById("complaintName").innerHTML =
+scamType;
+
+document.getElementById("complaintId").innerHTML =
+complaintId;
+
+document.getElementById("statusText").innerHTML =
+"Investigation in Progress";
+
+document.getElementById("officerName").innerHTML =
+"Cyber Crime Investigation Team";
+
+document.querySelectorAll(".step")[0].classList.add("active");
+document.querySelectorAll(".step")[1].classList.add("active");
+
+document.getElementById("progressText").innerHTML =
+"50% Completed";
+document.getElementById("desc").value="";
+}
+
+
+
+
+
+if(complaint){
+
+document.getElementById("complaintName").innerHTML =
+complaint;
+
+document.getElementById("complaintId").innerHTML =
+complaintId;
+
+document.getElementById("statusText").innerHTML =
+"Investigation in Progress";
+
+document.getElementById("officerName").innerHTML =
+"Cyber Crime Investigation Team";
+
+document.getElementById("progressBar").style.width =
+"70%";
+
+
+}
+
+
+</script>
+
+</body>
+</html>
